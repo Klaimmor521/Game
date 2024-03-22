@@ -10,15 +10,10 @@ int main()
 
     //---Load---
     sf::Texture playerTexture; //Just image
-    sf::Sprite playerSprite; //Do whatever you want(rotate or scale)
+    sf::Sprite playerSprite; //Do whatever you want(rotate or scale, move)
     if (playerTexture.loadFromFile("Assets/Textures/Characters/Molecula.png"))
     {
-        std::cout << "Image loaded!";
         playerSprite.setTexture(playerTexture);
-    }
-    else
-    {
-        std::cout << "Error";
     }
 
     //---Game loop---
@@ -31,8 +26,22 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+
+        sf::Vector2f position = playerSprite.getPosition(); //Get current player position
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+            playerSprite.setPosition(position + sf::Vector2f(0.1, 0));//Set position where we add to vector value
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+            playerSprite.setPosition(position + sf::Vector2f(-0.1, 0));
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+            playerSprite.setPosition(position + sf::Vector2f(0, -0.1));
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+            playerSprite.setPosition(position + sf::Vector2f(0, 0.1)); 
+
         //---Draw section---
-        window.clear(sf::Color::White);
+        window.clear(sf::Color::Black);
         window.draw(playerSprite);
         window.display();
     }
