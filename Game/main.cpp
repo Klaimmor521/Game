@@ -3,25 +3,36 @@
 
 int main()
 {
-    //---Initialization---
+    //------Initialization------
     sf::ContextSettings settings;
-    settings.antialiasingLevel = 10;
-    sf::RenderWindow window(sf::VideoMode(900, 700), "Molive", sf::Style::Default, settings);
+    settings.antialiasingLevel = 10; //Smooth edges for objects
+    sf::RenderWindow window(sf::VideoMode(1920, 1080), "Molive", sf::Style::Default, settings); //Windows settings
 
-    //---Load---
-    sf::Texture playerTexture; //Just image
-    sf::Sprite playerSprite; //Do whatever you want(rotate or scale, move)
-    playerSprite.scale(sf::Vector2f(2, 2)); //Scale Molecula
-    playerSprite.setOrigin(sf::Vector2f(-195, -200)); //Default position for Molecula
+    //------Load------
+    //###Enemy###
+    sf::Texture atomTexture;
+    sf::Sprite atomSprite;
+    atomSprite.scale(sf::Vector2f(2.6, 2.6));
+
+    if (atomTexture.loadFromFile("Assets/Textures/Characters/AtomWithElectrons.png"))
+        atomSprite.setTexture(atomTexture);
+
+    atomSprite.setPosition(sf::Vector2f(195, 200));
+
+    //###Player###
+    sf::Texture playerTexture; //Just image(texture)
+    sf::Sprite playerSprite; //Sprite
+    playerSprite.scale(sf::Vector2f(3, 3)); //Scale Molecule
+
     if (playerTexture.loadFromFile("Assets/Textures/Characters/Molecula.png"))
-    {
         playerSprite.setTexture(playerTexture);
-    }
 
-    //---Game loop---
+    playerSprite.setPosition(sf::Vector2f(195, 200)); //Default position for Molecule
+
+    //------Game loop------
     while (window.isOpen())
     {
-        //---Update loop---
+        //------Update loop------
         sf::Event event;
         while (window.pollEvent(event))
         {
@@ -29,6 +40,7 @@ int main()
                 window.close();
         }
 
+        //Player move
         sf::Vector2f position = playerSprite.getPosition(); //Get current player position
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
             playerSprite.setPosition(position + sf::Vector2f(0.1f, 0.0f));//Set position where we add to vector value
@@ -42,8 +54,9 @@ int main()
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
             playerSprite.setPosition(position + sf::Vector2f(0.0f, 0.1f));
 
-        //---Draw section---
+        //------Draw section------
         window.clear(sf::Color::Black);
+        window.draw(atomSprite);
         window.draw(playerSprite);
         window.display();
     }
