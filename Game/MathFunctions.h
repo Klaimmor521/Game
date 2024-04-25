@@ -18,4 +18,17 @@ public:
 
         return normalizedVector;
     } 
+
+    static inline bool checkCollisions(sf::FloatRect box1, sf::FloatRect box2)
+    {
+        //right edge = left + width
+        //bottom edge = top + height
+        if (box1.left + box1.width > box2.left &&
+            box1.left < box2.left + box2.width &&
+            box2.top + box2.height > box1.top &&
+            box1.top + box1.height > box2.top)
+            return true;
+        else
+            return false;
+    }
 };

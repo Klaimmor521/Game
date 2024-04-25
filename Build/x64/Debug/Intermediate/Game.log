@@ -2,15 +2,25 @@
 C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(517,5): warning MSB8004: каталог Output заканчивается не косой чертой.  Этот экземпляр сборки добавит косую черту, поскольку она необходима для правильного определения каталога Output.
   MathFunctions.cpp
   Player.cpp
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,46): warning C4305: аргумент: усечение из "double" в "T"
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,46): warning C4305:         with
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,46): warning C4305:         [
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,46): warning C4305:             T=float
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,46): warning C4305:         ]
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,41): warning C4305: аргумент: усечение из "double" в "T"
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,41): warning C4305:         with
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,41): warning C4305:         [
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,41): warning C4305:             T=float
-C:\Users\Amina\source\repos\Game\Game\Player.cpp(21,41): warning C4305:         ]
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,67): warning C4244: аргумент: преобразование "int" в "T", возможна потеря данных
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,67): warning C4244:         with
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,67): warning C4244:         [
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,67): warning C4244:             T=float
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,67): warning C4244:         ]
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,55): warning C4244: аргумент: преобразование "int" в "T", возможна потеря данных
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,55): warning C4244:         with
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,55): warning C4244:         [
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,55): warning C4244:             T=float
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(20,55): warning C4244:         ]
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,46): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,46): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,46): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,46): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,46): warning C4305:         ]
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,41): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,41): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,41): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,41): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Player.cpp(26,41): warning C4305:         ]
   Создание кода...
   Game.vcxproj -> C:\Users\Amina\source\repos\Game\Build\x64\Debug\bin\Game.exe

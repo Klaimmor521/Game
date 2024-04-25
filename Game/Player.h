@@ -9,6 +9,8 @@ private:
 	sf::Texture bulletTexture; 
 	std::vector<sf::Sprite> bulletsSprite;
 	float bulletSpeed = 0.5f;
+	sf::RectangleShape boundingRectangle;
+	sf::Vector2i size;
 public:
 	sf::Sprite sprite; //Sprite
 	sf::Sprite bulletSprite; //Sprite

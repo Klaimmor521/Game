@@ -1,9 +1,13 @@
 #include "Player.h"
 #include "MathFunctions.h"
+#include <iostream>
 
 void Player::initialize() 
 {
-
+    boundingRectangle.setFillColor(sf::Color::Transparent);
+    boundingRectangle.setOutlineColor(sf::Color::Green);
+    boundingRectangle.setOutlineThickness(3);
+    size = sf::Vector2i(64, 64);
 }   
 
 void Player::load() 
@@ -11,8 +15,9 @@ void Player::load()
     if (texture.loadFromFile("Assets/Textures/Characters/Molecula.png"))
     {
         sprite.setTexture(texture);
-        sprite.scale(sf::Vector2f(3, 3)); //Scale Molecule
         sprite.setPosition(sf::Vector2f(850, 450)); //Default position for Molecule
+        sprite.scale(sf::Vector2f(3, 3)); //Scale Molecule
+        boundingRectangle.setSize(sf::Vector2f(size.x * 3, size.y * 3));
     }
 
     if (bulletTexture.loadFromFile("Assets/Textures/Aim/Pozitron.png"))
@@ -50,11 +55,19 @@ void Player::update(Enemy& enemy)
         bulletDirection = MathFunctions::normalizeVector(bulletDirection);
         bulletsSprite[i].setPosition(bulletsSprite[i].getPosition() + bulletDirection * bulletSpeed);
     }
+
+    boundingRectangle.setPosition(sprite.getPosition());
+
+    if (MathFunctions::checkCollisions(sprite.getGlobalBounds(), enemy.sprite.getGlobalBounds()))
+    {
+        std::cout << "Collision!!!" << "\n";
+    }
 }
 
 void Player::draw(sf::RenderWindow& window)
 {
     window.draw(sprite);
+    window.draw(boundingRectangle);
 
     for (int i = 0; i < bulletsSprite.size(); i++)
     {
