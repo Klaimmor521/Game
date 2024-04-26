@@ -1,9 +1,9 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
+#include "Bullet.h"
 #include "Enemy.h"
 #include "Map.h"
 #include "Health.h"
-#include <iostream>
 
 int main()
 {
@@ -17,15 +17,20 @@ int main()
     Health health;
     Player player;
     Enemy enemy;
+    Bullet bullet;
 
-    player.initialize();
+    bullet.initialize();
+    health.initialize();
+    player.initialize(health);
     enemy.initialize();
 
     //------Load------
+    bullet.load();
     health.load();
     map.load();
     enemy.load();
     player.load();
+    health.setHealth(player.health);
 
     //------Game loop------
     while (window.isOpen())
@@ -40,13 +45,16 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+        sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
         enemy.update(deltaTime);
-        player.update(enemy, deltaTime);
+        player.update(enemy, deltaTime, health, mousePosition);
+        bullet.update(enemy, player, deltaTime, mousePosition);
 
         //------Draw section------
         window.clear(sf::Color::Black);
         map.draw(window);
+        bullet.draw(window);
         player.draw(window);
         enemy.draw(window);
         health.draw(window);

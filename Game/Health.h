@@ -1,16 +1,15 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Player.h"
-#include <iostream>
 
 class Health
 {
 private:
-	sf::Text healthText;
 	sf::Font font;
-	Player player;
+public:
+	sf::Text healthText;
 public:
 	void initialize();
+	void setHealth(int health);
 	void load()
 	{
 		if (font.loadFromFile("Assets/Fonts/PixeloidMono-d94EV.ttf"))
@@ -20,7 +19,7 @@ public:
 	}
 	void inline update()
 	{
-		healthText.setString("Health: " + std::to_string(player.health));
+
 	}
 	void inline draw(sf::RenderWindow& window)
 	{
