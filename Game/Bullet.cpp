@@ -18,7 +18,6 @@ void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f&
         newBullet.sprite.setPosition(player.sprite.getPosition());
         newBullet.sprite.scale(sf::Vector2f(2.8, 2.8));
         newBullet.direction = MathFunctions::normalizeVector(mousePosition - player.sprite.getPosition());
-
         bulletsSprite.push_back(newBullet);
 
         fireRateTimer = 0; //Reset timer

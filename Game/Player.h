@@ -1,6 +1,5 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Enemy.h"
 #include "Bullet.h"
 #include "MathFunctions.h"
 #include "Health.h"

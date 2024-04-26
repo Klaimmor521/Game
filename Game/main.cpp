@@ -49,8 +49,7 @@ int main()
         sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
         player.update(enemy, deltaTime, health, mousePosition);
-        enemy.update(deltaTime, player.sprite.getPosition(), bullets);
-        
+        enemy.update(deltaTime, player.sprite.getPosition(), bullets, player, health);
         bulletB.update(enemy, player, deltaTime, mousePosition);
 
         //------Draw section------

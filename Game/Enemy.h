@@ -2,7 +2,8 @@
 #include <SFML/Graphics.hpp>
 #include "MathFunctions.h"
 #include "Bullet.h"
-#include <iostream>
+#include "Player.h"
+#include "Health.h"
 
 class Enemy
 {
@@ -12,6 +13,7 @@ private:
 	sf::Vector2i size;
 	sf::Texture bulletTexture;
 	float const ENEMYSPEED;
+	float const BULLETDAMAGE;
 	float maxFireRate;
 	float fireRateTimer;
 public:
@@ -25,10 +27,10 @@ public:
 	void initialize();
 	void load();
 	void shoot(sf::Vector2f target, std::vector<BulletInstance>& bullets);
-	void inline update(float deltaTime, sf::Vector2f playerPosition, std::vector<BulletInstance>& bullets)
+	void inline update(float deltaTime, sf::Vector2f playerPosition, std::vector<BulletInstance>& bullets, Player& player, Health& healthT)
 	{
 		fireRateTimer += deltaTime;
-		if (health > 0) 
+		if (health > 0)
 		{
 			sf::Vector2f direction = playerPosition - sprite.getPosition();
 			float distance = sqrt(pow(direction.x, 2) + pow(direction.y, 2));
@@ -43,7 +45,14 @@ public:
 				shoot(playerPosition, bullets);
 				fireRateTimer = 0; 
 			}
-
+			for (int i = 0; i < bullets.size(); i++)
+			{
+				if (player.health > 0 && MathFunctions::checkCollisions(bullets[i].sprite.getGlobalBounds(), player.sprite.getGlobalBounds()))
+				{
+					player.reduceHealth(BULLETDAMAGE, healthT);
+					bullets.erase(bullets.begin() + i);
+				}
+			}
 			boundingRectangle.setPosition(sprite.getPosition());
 		}
 	}

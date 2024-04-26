@@ -1,6 +1,6 @@
 #include "Enemy.h"
 
-Enemy::Enemy() : health(100), detectionRadius(600.0f), ENEMYSPEED(0.1f), maxFireRate(900.0f), fireRateTimer(0) {}
+Enemy::Enemy() : health(100), detectionRadius(600.0f), ENEMYSPEED(0.1f), maxFireRate(900.0f), fireRateTimer(0), BULLETDAMAGE(25) {}
 
 Enemy::~Enemy() {}
 

@@ -1,7 +1,37 @@
 ﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(516,5): warning MSB8004: каталог Intermediate заканчивается не косой чертой.  Этот экземпляр сборки добавит косую черту, поскольку она необходима для правильного определения каталога Intermediate.
 C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(517,5): warning MSB8004: каталог Output заканчивается не косой чертой.  Этот экземпляр сборки добавит косую черту, поскольку она необходима для правильного определения каталога Output.
+  Bullet.cpp
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(36,19): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+  (компиляция исходного файла "Bullet.cpp")
+  
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(52,26): warning C4244: аргумент: преобразование "const float" в "int", возможна потеря данных
+  (компиляция исходного файла "Bullet.cpp")
+  
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,50): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,50): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,50): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,50): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,50): warning C4305:         ]
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,45): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,45): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,45): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,45): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(19,45): warning C4305:         ]
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,46): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,46): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,46): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,46): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,46): warning C4305:         ]
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,41): warning C4305: аргумент: усечение из "double" в "T"
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,41): warning C4305:         with
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,41): warning C4305:         [
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,41): warning C4305:             T=float
+C:\Users\Amina\source\repos\Game\Game\Bullet.cpp(42,41): warning C4305:         ]
   Enemy.cpp
-C:\Users\Amina\source\repos\Game\Game\Enemy.h(34,19): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(36,19): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+  (компиляция исходного файла "Enemy.cpp")
+  
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(52,26): warning C4244: аргумент: преобразование "const float" в "int", возможна потеря данных
   (компиляция исходного файла "Enemy.cpp")
   
 C:\Users\Amina\source\repos\Game\Game\Enemy.cpp(18,40): warning C4305: аргумент: усечение из "double" в "T"
@@ -35,4 +65,13 @@ C:\Users\Amina\source\repos\Game\Game\Enemy.cpp(30,38): warning C4305:         w
 C:\Users\Amina\source\repos\Game\Game\Enemy.cpp(30,38): warning C4305:         [
 C:\Users\Amina\source\repos\Game\Game\Enemy.cpp(30,38): warning C4305:             T=float
 C:\Users\Amina\source\repos\Game\Game\Enemy.cpp(30,38): warning C4305:         ]
+  main.cpp
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(36,19): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+  (компиляция исходного файла "main.cpp")
+  
+C:\Users\Amina\source\repos\Game\Game\Enemy.h(52,26): warning C4244: аргумент: преобразование "const float" в "int", возможна потеря данных
+  (компиляция исходного файла "main.cpp")
+  
+C:\Users\Amina\source\repos\Game\Game\main.cpp(41,25): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+  Создание кода...
   Game.vcxproj -> C:\Users\Amina\source\repos\Game\Build\x64\Debug\bin\Game.exe
