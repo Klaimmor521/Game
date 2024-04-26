@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
-#include "Bullet.h"
 #include "Enemy.h"
+#include "Bullet.h"
 #include "Map.h"
 #include "Health.h"
 
@@ -17,15 +17,16 @@ int main()
     Health health;
     Player player;
     Enemy enemy;
-    Bullet bullet;
+    std::vector<BulletInstance> bullets;
+    Bullet bulletB;
 
-    bullet.initialize();
+    bulletB.initialize();
     health.initialize();
     player.initialize(health);
     enemy.initialize();
 
     //------Load------
-    bullet.load();
+    bulletB.load();
     health.load();
     map.load();
     enemy.load();
@@ -47,16 +48,22 @@ int main()
         }
         sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
-        enemy.update(deltaTime);
         player.update(enemy, deltaTime, health, mousePosition);
-        bullet.update(enemy, player, deltaTime, mousePosition);
+        enemy.update(deltaTime, player.sprite.getPosition(), bullets);
+        
+        bulletB.update(enemy, player, deltaTime, mousePosition);
 
         //------Draw section------
         window.clear(sf::Color::Black);
         map.draw(window);
-        bullet.draw(window);
+        bulletB.draw(window);
         player.draw(window);
         enemy.draw(window);
+        for (auto& bullet : bullets)
+        {
+            bullet.sprite.move(bullet.direction * bulletB.BULLETSPEED * deltaTime);
+            window.draw(bullet.sprite);
+        }
         health.draw(window);
         window.display();
     }

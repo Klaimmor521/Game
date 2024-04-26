@@ -1,14 +1,12 @@
 #include "Enemy.h"
 
-Enemy::Enemy() : health(100) {}
+Enemy::Enemy() : health(100), detectionRadius(600.0f), ENEMYSPEED(0.1f), maxFireRate(900.0f), fireRateTimer(0) {}
 
 Enemy::~Enemy() {}
 
 void Enemy::initialize()
 {
     boundingRectangle.setFillColor(sf::Color::Transparent);
-    //boundingRectangle.setOutlineColor(sf::Color::Red);
-    //boundingRectangle.setOutlineThickness(3);
     size = sf::Vector2i(32, 32); //Size of Sprite
 }
 
@@ -21,6 +19,17 @@ void Enemy::load()
         sprite.setPosition(sf::Vector2f(500, 500));
         boundingRectangle.setSize(sf::Vector2f(size.x * 2.6, size.y * 2.6));
     }
+    if (bulletTexture.loadFromFile("Assets/Textures/Aim/Electron.png"));
+}
+
+void Enemy::shoot(sf::Vector2f target, std::vector<BulletInstance>& bullets)
+{
+    BulletInstance bullet;
+    bullet.sprite.setTexture(bulletTexture);
+    bullet.sprite.setPosition(sprite.getPosition());
+    bullet.sprite.scale(sf::Vector2f(2.8, 2.8));
+    bullet.direction = MathFunctions::normalizeVector(target - sprite.getPosition());
+    bullets.push_back(bullet);
 }
 
 void Enemy::reduceHealth(int damage)

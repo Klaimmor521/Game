@@ -9,8 +9,6 @@ Player::~Player() {}
 void Player::initialize(Health& healthStatus)
 {
     boundingRectangle.setFillColor(sf::Color::Transparent);
-    //boundingRectangle.setOutlineColor(sf::Color::Green);
-    //boundingRectangle.setOutlineThickness(3);
     size = sf::Vector2i(64, 64); //Size of Sprite
     healthStatus.setHealth(health);
 }   

@@ -1,16 +1,12 @@
 #include "Bullet.h"
+#include "Player.h"
+#include "Enemy.h"
 
 Bullet::Bullet() : BULLETDAMAGE(25), BULLETSPEED(0.5f), maxFireRate(900.0f), fireRateTimer(0), direction(0) {}
 
-Bullet::~Bullet()
-{
+Bullet::~Bullet() {}
 
-}
-
-void Bullet::initialize()
-{
-
-}
+void Bullet::initialize() {}
 
 void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f& mousePosition)
 {
@@ -34,7 +30,7 @@ void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f&
         if (enemy.health > 0 && MathFunctions::checkCollisions(bulletsSprite[i].sprite.getGlobalBounds(), enemy.sprite.getGlobalBounds()))
         {
             enemy.reduceHealth(BULLETDAMAGE);
-            bulletsSprite.erase(bulletsSprite.begin() + i); // Remove bullet after hitting
+            bulletsSprite.erase(bulletsSprite.begin() + i);
         }
     }
 }

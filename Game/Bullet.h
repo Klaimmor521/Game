@@ -1,10 +1,9 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "MathFunctions.h"
-#include "Enemy.h"
-#include "Player.h"
 
 class Player;
+class Enemy;
 
 struct BulletInstance 
 {
@@ -18,11 +17,11 @@ public:
 	sf::Texture bulletTexture;
 	std::vector<BulletInstance> bulletsSprite;
 	sf::Sprite bulletSprite;
-	const float BULLETSPEED;
-	const int BULLETDAMAGE;
-	float maxFireRate;
-	int direction;
-	float fireRateTimer;
+	 const float BULLETSPEED;
+	 const int BULLETDAMAGE;
+	 float maxFireRate;
+	 float fireRateTimer;
+	 int direction;
 public:
 	void initialize();
 	void load();
