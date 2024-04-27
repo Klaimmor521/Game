@@ -16,8 +16,8 @@ private:
 	float const BULLETDAMAGE;
 	float maxFireRate;
 	float fireRateTimer;
-public:
 	float detectionRadius;
+public:
 	int health;
 	sf::Sprite sprite; //Sprite
 public:
@@ -34,7 +34,6 @@ public:
 		{
 			sf::Vector2f direction = playerPosition - sprite.getPosition();
 			float distance = sqrt(pow(direction.x, 2) + pow(direction.y, 2));
-
 			if (distance <= detectionRadius) 
 			{
 				direction = MathFunctions::normalizeVector(direction);

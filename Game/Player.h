@@ -21,7 +21,7 @@ public:
 	void initialize(Health& healthStatus);
 	void load();
 
-	void inline update(Enemy& enemy, float deltaTime, Health& healthStatus, sf::Vector2f& mousePosition)
+	void inline update(Enemy& enemy, float deltaTime, Health& healthStatus)
 	{
         //Player move
         sf::Vector2f position = sprite.getPosition(); //Get current player position
@@ -42,7 +42,10 @@ public:
 	}
     void inline draw(sf::RenderWindow& window)
     {
-        window.draw(sprite);
-        window.draw(boundingRectangle);
+        if (health > 0)
+        {
+            window.draw(sprite);
+            window.draw(boundingRectangle);
+        }
     }
 };

@@ -1,6 +1,6 @@
 #include "Enemy.h"
 
-Enemy::Enemy() : health(100), detectionRadius(600.0f), ENEMYSPEED(0.1f), maxFireRate(900.0f), fireRateTimer(0), BULLETDAMAGE(25) {}
+Enemy::Enemy() : health(100), detectionRadius(700.0f), ENEMYSPEED(0.2f), maxFireRate(900.0f), fireRateTimer(0), BULLETDAMAGE(25) {}
 
 Enemy::~Enemy() {}
 
@@ -29,6 +29,7 @@ void Enemy::shoot(sf::Vector2f target, std::vector<BulletInstance>& bullets)
     bullet.sprite.setPosition(sprite.getPosition());
     bullet.sprite.scale(sf::Vector2f(2.8, 2.8));
     bullet.direction = MathFunctions::normalizeVector(target - sprite.getPosition());
+    bullet.traveledDistance = 0.0f;
     bullets.push_back(bullet);
 }
 

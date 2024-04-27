@@ -8,8 +8,7 @@
 int main()
 {
     //------Initialization------
-    sf::ContextSettings settings;
-    settings.antialiasingLevel = 15; 
+    sf::ContextSettings settings; 
     sf::RenderWindow window(sf::VideoMode(1920, 1080), "Molive", sf::Style::Default, settings); //Windows settings
     window.setFramerateLimit(400); //Frame limit
     sf::Clock clock;
@@ -48,7 +47,7 @@ int main()
         }
         sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
-        player.update(enemy, deltaTime, health, mousePosition);
+        player.update(enemy, deltaTime, health);
         enemy.update(deltaTime, player.sprite.getPosition(), bullets, player, health);
         bulletB.update(enemy, player, deltaTime, mousePosition);
 

@@ -9,19 +9,23 @@ struct BulletInstance
 {
 	sf::Sprite sprite;
 	sf::Vector2f direction;
+	float traveledDistance;
 };
 
 class Bullet
 {
-public:
+private:
 	sf::Texture bulletTexture;
 	std::vector<BulletInstance> bulletsSprite;
 	sf::Sprite bulletSprite;
-	 const float BULLETSPEED;
-	 const int BULLETDAMAGE;
-	 float maxFireRate;
-	 float fireRateTimer;
-	 int direction;
+	const int BULLETDAMAGE;
+	const float MAXDISTANCE;
+	float maxFireRate;
+	float fireRateTimer;
+	int direction;
+
+public:
+	const float BULLETSPEED;
 public:
 	void initialize();
 	void load();
