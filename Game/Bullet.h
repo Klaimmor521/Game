@@ -9,7 +9,7 @@ struct BulletInstance
 {
 	sf::Sprite sprite;
 	sf::Vector2f direction;
-	float traveledDistance;
+	float traveledDistance = 0;
 };
 
 class Bullet
@@ -23,7 +23,6 @@ private:
 	float maxFireRate;
 	float fireRateTimer;
 	int direction;
-
 public:
 	const float BULLETSPEED;
 public:

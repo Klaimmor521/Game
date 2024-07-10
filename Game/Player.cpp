@@ -1,10 +1,11 @@
 #include "Player.h"
-#include "MathFunctions.h"
-#include "Health.h"
 
 Player::Player() : PLAYERSPEED(5.0f), health(100) {}
 
-Player::~Player() {}
+Player::~Player() 
+{
+    
+}
 
 void Player::initialize(Health& healthStatus)
 {

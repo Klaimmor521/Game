@@ -1,9 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Enemy.h"
-#include "Bullet.h"
 #include "Map.h"
-#include "Health.h"
 
 int main()
 {
@@ -37,7 +35,8 @@ int main()
     {
         //Time per frame
         sf::Time deltaTimeTimer = clock.restart();
-        float deltaTime = deltaTimeTimer.asMicroseconds() / 1000.0;
+        float deltaTime = deltaTimeTimer.asMicroseconds() / 1000.0f;
+
         //------Update loop------
         sf::Event event;
         while (window.pollEvent(event))
@@ -47,7 +46,7 @@ int main()
         }
         sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
-        player.update(enemy, deltaTime, health);
+        player.update(deltaTime, player.health);
         enemy.update(deltaTime, player.sprite.getPosition(), bullets, player, health);
         bulletB.update(enemy, player, deltaTime, mousePosition);
 

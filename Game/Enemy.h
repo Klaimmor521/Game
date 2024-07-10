@@ -1,25 +1,24 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "MathFunctions.h"
 #include "Bullet.h"
-#include "Player.h"
 #include "Health.h"
+#include "Player.h"
 
 class Enemy
 {
 private:
-	sf::Texture texture; //Just image(texture)
+	sf::Texture texture;
 	sf::RectangleShape boundingRectangle;
 	sf::Vector2i size;
 	sf::Texture bulletTexture;
 	float const ENEMYSPEED;
-	float const BULLETDAMAGE;
+	int const BULLETDAMAGE;
 	float maxFireRate;
 	float fireRateTimer;
 	float detectionRadius;
 public:
 	int health;
-	sf::Sprite sprite; //Sprite
+	sf::Sprite sprite;
 public:
 	Enemy();
 	~Enemy();
@@ -33,16 +32,21 @@ public:
 		if (health > 0)
 		{
 			sf::Vector2f direction = playerPosition - sprite.getPosition();
-			float distance = sqrt(pow(direction.x, 2) + pow(direction.y, 2));
-			if (distance <= detectionRadius) 
+			double distance = sqrt(pow(direction.x, 2) + pow(direction.y, 2));
+			if (player.health > 0)
 			{
-				direction = MathFunctions::normalizeVector(direction);
-				sprite.move(direction * ENEMYSPEED * deltaTime);
-			}
-			if (distance <= detectionRadius && fireRateTimer >= maxFireRate)
-			{
-				shoot(playerPosition, bullets);
-				fireRateTimer = 0; 
+				//Move to player
+				if (distance <= detectionRadius)
+				{
+					direction = MathFunctions::normalizeVector(direction);
+					sprite.move(direction * ENEMYSPEED * deltaTime);
+				}
+				//Shoot player
+				if (distance <= detectionRadius && fireRateTimer >= maxFireRate)
+				{
+					shoot(playerPosition, bullets);
+					fireRateTimer = 0;
+				}
 			}
 			for (int i = 0; i < bullets.size(); i++)
 			{

@@ -11,7 +11,7 @@ void Bullet::initialize() {}
 void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f& mousePosition)
 {
     fireRateTimer += deltaTime;
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && fireRateTimer >= maxFireRate)
+    if (player.health > 0 && (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && fireRateTimer >= maxFireRate))
     {
         BulletInstance newBullet;
         newBullet.sprite.setTexture(bulletTexture);

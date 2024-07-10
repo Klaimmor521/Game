@@ -17,10 +17,7 @@ public:
 		healthText.setFillColor(sf::Color::Black);
 		healthText.setScale(sf::Vector2f(2, 2));
 	}
-	void inline update()
-	{
-
-	}
+	void inline update() {}
 	void inline draw(sf::RenderWindow& window)
 	{
 		window.draw(healthText);
