@@ -2,6 +2,8 @@
 #include <SFML/Graphics.hpp>
 #include "MathFunctions.h"
 #include "Health.h"
+#include "Spawner.h"
+#include "Bullet.h" //<-pay attention
 
 class Enemy;
 
@@ -12,17 +14,20 @@ private:
     const float PLAYERSPEED;
 	sf::RectangleShape boundingRectangle;
 	sf::Vector2i size;
+    Spawner* bulletSpawner;
+    Bullet bullet;
 public:
     int health;
 	sf::Sprite sprite;
+    sf::Texture bulletTexture;
 public:
-    Player();
+    Player(Spawner* spawner);
     ~Player();
     void reduceHealth(int damage, Health& healthStatus);
 	void initialize(Health& healthStatus);
 	void load();
 
-	void inline update(float deltaTime, int health)
+	void inline update(float deltaTime, int health, sf::Vector2f mousePosition, Enemy& enemy, Health& healthStatus)
 	{
         if (health > 0)
         {
@@ -42,6 +47,9 @@ public:
 
             //Collisions
             boundingRectangle.setPosition(sprite.getPosition());
+
+            //Update bullets
+            bullet.update(enemy, *this, deltaTime, mousePosition, healthStatus);
         }
 	}
     void inline draw(sf::RenderWindow& window)
@@ -50,6 +58,7 @@ public:
         {
             window.draw(sprite);
             window.draw(boundingRectangle);
+            bullet.draw(window);
         }
     }
-};  
+};

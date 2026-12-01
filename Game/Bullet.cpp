@@ -1,50 +1,94 @@
 #include "Bullet.h"
 #include "Player.h"
 #include "Enemy.h"
+#include <iostream>
 
-Bullet::Bullet() : BULLETDAMAGE(25), BULLETSPEED(0.5f), maxFireRate(900.0f), fireRateTimer(0), direction(0), MAXDISTANCE(600.0f) {}
+Bullet::Bullet() : BULLETDAMAGE(25), BULLETSPEED(0.5f), maxFireRate(900.0f), fireRateTimerPlayer(0), MAXDISTANCE(600.0f), directionVector(0.0f, 0.0f), traveledDistance(0.0f), isPlayerBullet(true) {}
+
+Bullet::Bullet(const Bullet& other) : BULLETDAMAGE(other.BULLETDAMAGE), BULLETSPEED(other.BULLETSPEED), fireRateTimerPlayer(other.fireRateTimerPlayer), MAXDISTANCE(other.MAXDISTANCE), traveledDistance(other.traveledDistance), isPlayerBullet(other.isPlayerBullet), maxFireRate(other.maxFireRate)
+{
+    bulletTexture = other.bulletTexture;
+    bulletSprite = other.bulletSprite;
+}
+
+Bullet::Bullet(int damage, float maxDistance, float speed, bool isPlayerBullet) : BULLETDAMAGE(damage), MAXDISTANCE(maxDistance), BULLETSPEED(speed), fireRateTimerPlayer(0), traveledDistance(0.0f), isPlayerBullet(isPlayerBullet), maxFireRate(900.0f) {}
 
 Bullet::~Bullet() {}
 
+Creature* Bullet::clone() const
+{
+    return new Bullet(*this);
+}
+
 void Bullet::initialize() {}
 
-void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f& mousePosition)
+void Bullet::update(Enemy& enemy, Player& player, float deltaTime, sf::Vector2f& mousePosition, Health& healthStatus)
 {
-    fireRateTimer += deltaTime;
-    if (player.health > 0 && (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && fireRateTimer >= maxFireRate))
+    if (isPlayerBullet)
     {
-        BulletInstance newBullet;
-        newBullet.sprite.setTexture(bulletTexture);
-        newBullet.sprite.setPosition(player.sprite.getPosition());
-        newBullet.sprite.scale(sf::Vector2f(2.8, 2.8));
-        newBullet.direction = MathFunctions::normalizeVector(mousePosition - player.sprite.getPosition());
-        bulletsSprite.push_back(newBullet);
-        fireRateTimer = 0; //Reset timer
+        fireRateTimerPlayer += deltaTime;
+        if (player.health > 0 && (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && fireRateTimerPlayer >= maxFireRate))
+        {
+            auto bullet = std::make_unique<Bullet>(BULLETDAMAGE, MAXDISTANCE, BULLETSPEED, true);
+            bullet->load(player.bulletTexture, 2.8f);
+            bullet->bulletSprite.setPosition(player.sprite.getPosition());
+            bullet->directionVector = MathFunctions::normalizeVector(mousePosition - player.sprite.getPosition());
+            bulletsSprite.push_back(std::move(bullet));
+            fireRateTimerPlayer = 0; //Reset timer
+        }
     }
 
-    for (int i = 0; i < bulletsSprite.size(); i++) 
+    // Enemy's bullet
+    else 
+    {
+        if (enemy.health > 0  && enemy.fireRateTimer >= maxFireRate)
+        {
+            auto bullet = std::make_unique<Bullet>(BULLETDAMAGE, MAXDISTANCE, BULLETSPEED, false);
+            bullet->load(enemy.bulletTexture, 2.8f);
+            bullet->bulletSprite.setPosition(enemy.sprite.getPosition());
+            bullet->directionVector = MathFunctions::normalizeVector(player.sprite.getPosition() - enemy.sprite.getPosition());
+            bulletsSprite.push_back(std::move(bullet));
+            enemy.fireRateTimer = 0;
+        }
+    }
+
+    for (int i = 0; i < bulletsSprite.size();)
     {
         float travelThisFrame = BULLETSPEED * deltaTime;
-        bulletsSprite[i].sprite.move(bulletsSprite[i].direction * travelThisFrame);
-        bulletsSprite[i].traveledDistance += travelThisFrame;
+        bulletsSprite[i]->bulletSprite.move(bulletsSprite[i]->directionVector * travelThisFrame);
+        bulletsSprite[i]->traveledDistance += travelThisFrame;
 
-        if (enemy.health > 0 && MathFunctions::checkCollisions(bulletsSprite[i].sprite.getGlobalBounds(), enemy.sprite.getGlobalBounds()))
+        if (isPlayerBullet) 
         {
-            enemy.reduceHealth(BULLETDAMAGE);
-            bulletsSprite.erase(bulletsSprite.begin() + i);
+            //Player bullet hits enemy
+            if (enemy.health > 0 && MathFunctions::checkCollisions(bulletsSprite[i]->bulletSprite.getGlobalBounds(), enemy.sprite.getGlobalBounds())) 
+            {
+                enemy.reduceHealth(BULLETDAMAGE);
+                bulletsSprite.erase(bulletsSprite.begin() + i);
+            }
+            else if (bulletsSprite[i]->traveledDistance >= MAXDISTANCE) 
+                bulletsSprite.erase(bulletsSprite.begin() + i);
+            else 
+                ++i;
         }
-        else if (bulletsSprite[i].traveledDistance >= MAXDISTANCE)
-            bulletsSprite.erase(bulletsSprite.begin() + i);
-        else
-            ++i;
+        else 
+        {
+            //Enemy bullet hits player
+            if (player.health > 0 && MathFunctions::checkCollisions(bulletsSprite[i]->bulletSprite.getGlobalBounds(), player.sprite.getGlobalBounds())) 
+            {
+                player.reduceHealth(BULLETDAMAGE, healthStatus);
+                bulletsSprite.erase(bulletsSprite.begin() + i);
+            }
+            else if (bulletsSprite[i]->traveledDistance >= MAXDISTANCE) 
+                bulletsSprite.erase(bulletsSprite.begin() + i);
+            else 
+                ++i;
+        }
     }
 }
 
-void Bullet::load()
+void Bullet::load(const sf::Texture& texture, float scale)
 {
-    if (bulletTexture.loadFromFile("Assets/Textures/Aim/Pozitron.png"))
-    {
-        bulletSprite.setTexture(bulletTexture);
-        bulletSprite.scale(sf::Vector2f(2.8, 2.8));
-    }
+    bulletSprite.setTexture(texture);
+    bulletSprite.scale(sf::Vector2f(scale, scale));
 }

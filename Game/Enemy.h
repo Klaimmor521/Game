@@ -10,23 +10,24 @@ private:
 	sf::Texture texture;
 	sf::RectangleShape boundingRectangle;
 	sf::Vector2i size;
-	sf::Texture bulletTexture;
 	float const ENEMYSPEED;
 	int const BULLETDAMAGE;
 	float maxFireRate;
-	float fireRateTimer;
 	float detectionRadius;
+	Spawner* bulletSpawner;
+	Bullet bullet;
 public:
+	float fireRateTimer;
 	int health;
 	sf::Sprite sprite;
+	sf::Texture bulletTexture;
 public:
-	Enemy();
+	Enemy(Spawner* spawner);
 	~Enemy();
 	void reduceHealth(int damage);
 	void initialize();
 	void load();
-	void shoot(sf::Vector2f target, std::vector<BulletInstance>& bullets);
-	void inline update(float deltaTime, sf::Vector2f playerPosition, std::vector<BulletInstance>& bullets, Player& player, Health& healthT)
+	void inline update(float deltaTime, sf::Vector2f playerPosition, Player& player, Health& healthStatus, sf::Vector2f& mousePosition)
 	{
 		fireRateTimer += deltaTime;
 		if (health > 0)
@@ -42,21 +43,11 @@ public:
 					sprite.move(direction * ENEMYSPEED * deltaTime);
 				}
 				//Shoot player
-				if (distance <= detectionRadius && fireRateTimer >= maxFireRate)
+				if (distance <= detectionRadius)
 				{
-					shoot(playerPosition, bullets);
-					fireRateTimer = 0;
+					bullet.update(*this, player, deltaTime, mousePosition, healthStatus);
 				}
 			}
-			for (int i = 0; i < bullets.size(); i++)
-			{
-				if (player.health > 0 && MathFunctions::checkCollisions(bullets[i].sprite.getGlobalBounds(), player.sprite.getGlobalBounds()))
-				{
-					player.reduceHealth(BULLETDAMAGE, healthT);
-					bullets.erase(bullets.begin() + i);
-				}
-			}
-			boundingRectangle.setPosition(sprite.getPosition());
 		}
 	}
 	void inline draw(sf::RenderWindow& window)
@@ -65,6 +56,7 @@ public:
 		{
 			window.draw(sprite);
 			window.draw(boundingRectangle);
+			bullet.draw(window);
 		}
 	}
 };

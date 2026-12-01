@@ -12,18 +12,21 @@ int main()
     sf::Clock clock;
     Map map;
     Health health;
-    Player player;
-    Enemy enemy;
-    std::vector<BulletInstance> bullets;
-    Bullet bulletB;
 
-    bulletB.initialize();
+    Bullet playerBulletPrototype(25, 0.5f, 600.0f, true);
+    Bullet enemyBulletPrototype(25, 0.5f, 600.0f, false);
+
+    Spawner playerBulletSpawner(&playerBulletPrototype);
+    Spawner enemyBulletSpawner(&enemyBulletPrototype);
+
+    Player player(&playerBulletSpawner);
+    Enemy enemy(&enemyBulletSpawner);
+
     health.initialize();
     player.initialize(health);
     enemy.initialize();
 
     //------Load------
-    bulletB.load();
     health.load();
     map.load();
     enemy.load();
@@ -46,21 +49,14 @@ int main()
         }
         sf::Vector2f mousePosition = sf::Vector2f(sf::Mouse::getPosition(window));
         health.update();
-        player.update(deltaTime, player.health);
-        enemy.update(deltaTime, player.sprite.getPosition(), bullets, player, health);
-        bulletB.update(enemy, player, deltaTime, mousePosition);
+        player.update(deltaTime, player.health, mousePosition, enemy, health);
+        enemy.update(deltaTime, player.sprite.getPosition(), player, health, mousePosition);
 
         //------Draw section------
         window.clear(sf::Color::Black);
         map.draw(window);
-        bulletB.draw(window);
-        player.draw(window);
         enemy.draw(window);
-        for (auto& bullet : bullets)
-        {
-            bullet.sprite.move(bullet.direction * bulletB.BULLETSPEED * deltaTime);
-            window.draw(bullet.sprite);
-        }
+        player.draw(window);
         health.draw(window);
         window.display();
     }

@@ -1,10 +1,10 @@
 #include "Player.h"
 
-Player::Player() : PLAYERSPEED(5.0f), health(100) {}
+Player::Player(Spawner* spawner) : PLAYERSPEED(5.0f), health(100), bulletSpawner(spawner), bullet() {}
 
 Player::~Player() 
 {
-    
+    /*delete bulletSpawner;*/
 }
 
 void Player::initialize(Health& healthStatus)
@@ -19,10 +19,12 @@ void Player::load()
     if (texture.loadFromFile("Assets/Textures/Characters/Molecula.png"))
     {
         sprite.setTexture(texture);
-        sprite.setPosition(sf::Vector2f(850, 450)); //Default position for Molecule
-        sprite.scale(sf::Vector2f(3, 3)); //Scale Molecule
-        boundingRectangle.setSize(sf::Vector2f(size.x * 3, size.y * 3)); //Size for Collision
+        sprite.setPosition(sf::Vector2f(850.0f, 450.0f)); //Default position for Molecule
+        sprite.scale(sf::Vector2f(3.0f, 3.0f)); //Scale Molecule
+        boundingRectangle.setSize(sf::Vector2f(size.x * 3.0f, size.y * 3.0f)); //Size for Collision
     }
+
+    bulletTexture.loadFromFile("Assets/Textures/Aim/Pozitron.png");
 }
 
 void Player::reduceHealth(int damage, Health& healthStatus)
